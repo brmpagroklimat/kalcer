@@ -514,6 +514,12 @@ const HOTEL = [
     'maps' => 'https://maps.app.goo.gl/1JGxhoJASw4nbem79',
 ];
 
+/** Grup WhatsApp peserta per tanggal acara; tampil setelah registrasi (halaman berhasil & Ringkasan). */
+const GRUP_WA = [
+    '2026-12-02' => 'https://chat.whatsapp.com/LyeXjDf2vOe1DaMXipy10u',
+    '2026-12-03' => 'https://chat.whatsapp.com/BctTXQlyV7t3GbsdbfPgxI',
+];
+
 const MODUL = [
     'air' => ['nama' => 'Neraca Air & Irigasi', 'url' => 'https://air.agroklimat.id',
         'isi' => 'Kalkulator kebutuhan air spesifik lokasi dan kebutuhan irigasi.',

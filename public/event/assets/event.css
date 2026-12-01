@@ -573,3 +573,8 @@ form.masukan { overflow-x: clip; }
 .hotel-info .hotel-nama { margin: 0 0 8px; }
 .hotel-poin { margin: 0 0 12px; padding-left: 20px; }
 .hotel-poin li + li { margin-top: 4px; }
+.grup-wa { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; max-width: 760px; border-left: 4px solid #25d366; }
+.grup-wa h2 { margin: 0 0 4px; font-size: 18px; }
+.grup-wa > div { flex: 1 1 280px; }
+.btn.wa { background: #1fa855; border-color: #1fa855; color: #fff; }
+.btn.wa:hover { background: #178a45; border-color: #178a45; }

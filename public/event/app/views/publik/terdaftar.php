@@ -1,8 +1,12 @@
 <?php /** @var array $inst @var string $link @var bool $mailed */
-$wa = 'Link instansi ' . $inst['nama'] . ' untuk ' . setting('nama_kegiatan') . ' (ubah peserta, upload foto & bukti biaya): ' . $link;
+$tglInst = instansi_tanggal((int) $inst['id']);
+$wa = 'Link instansi ' . $inst['nama'] . ' untuk ' . setting('nama_kegiatan') . ' (ubah peserta, upload foto & bukti biaya): ' . $link
+    . (isset(GRUP_WA[$tglInst]) ? "\n\nGabung grup WhatsApp peserta " . tgl($tglInst) . ': ' . GRUP_WA[$tglInst] : '');
 ?>
 <h1>Registrasi berhasil</h1>
 <p class="lead"><?= h($inst['nama']) ?> terdaftar dengan kode <b><?= h(kode_instansi((int) $inst['id'])) ?></b>.</p>
+
+<?= view('_grup_wa', ['tanggal' => $tglInst]) ?>
 
 <div class="panel" style="max-width:760px">
   <h2>Simpan link instansi ini</h2>
@@ -22,4 +26,4 @@ $wa = 'Link instansi ' . $inst['nama'] . ' untuk ' . setting('nama_kegiatan') . 
   </p>
 </div>
 
-<?= view('_panduan', ['tanggal' => instansi_tanggal((int) $inst['id'])]) ?>
+<?= view('_panduan', ['tanggal' => $tglInst]) ?>

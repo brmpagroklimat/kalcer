@@ -29,6 +29,8 @@ $wa = static fn (?string $hp) => $hp ? '<a class="wa-link" href="https://wa.me/'
 <h1>Ringkasan</h1>
 <p class="lead"><?= h(setting('nama_kegiatan')) ?><?= $tanggal ? ', ' . h(tgl($tanggal, true)) : '' ?><?= setting('lokasi') !== '' ? ', ' . h(setting('lokasi')) : '' ?>. <a href="<?= h(url('/jadwal')) ?>">Lihat jadwal acara</a></p>
 
+<?= view('_grup_wa', ['tanggal' => $tanggal]) ?>
+
 <section class="panel">
   <h2>Langkah instansi</h2>
   <ol class="inst-steps">

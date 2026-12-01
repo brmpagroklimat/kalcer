@@ -24,6 +24,7 @@ $fase = [
         'instansi' => [
             ['Registrasi: pilih nama instansi (tanggal otomatis sesuai undangan), maks. 3 peserta, pilih menginap', null, 'Tidak ada di daftar / tanggal tidak sesuai → hubungi panitia'],
             ['Simpan link instansi; buka tab Ringkasan untuk langkah berikutnya', null, 'Link hilang → minta panitia via WhatsApp, panitia kirim ulang link yang sama'],
+            ['Gabung grup WhatsApp peserta sesuai tanggal (tombol di halaman berhasil & Ringkasan)', null],
         ],
         'panitia' => [
             ['Pantau undangan yang belum registrasi; ingatkan via WhatsApp', '/admin/undangan'],
