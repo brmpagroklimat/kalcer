@@ -64,7 +64,7 @@ $pilihTanggal = static function (string $name, string $pilih, string $idp): stri
           <td><?php if ($u['instansi_id']): ?><span class="badge dibayar">Sudah registrasi</span><br><a class="small" href="<?= h(url('/admin/instansi/' . $u['instansi_id'])) ?>"><?= h(kode_instansi((int) $u['instansi_id'])) ?>, <?= (int) $u['peserta'] ?> peserta</a>
             <?php else: ?><span class="badge draft">Belum registrasi</span><?php endif; ?></td>
           <td><form class="inline-form" method="post" action="<?= h(url('/admin/undangan/' . $u['id'])) ?>" autocomplete="off"
-                <?= $u['instansi_id'] ? 'data-confirm="Pindahkan ' . h($u['nama']) . ' beserta pesertanya? Kamar dan shuttle mereka dilepas dan perlu dibagi ulang."' : '' ?>><?= csrf_field() ?>
+                <?= $u['instansi_id'] ? 'data-confirm="Pindahkan ' . h($u['nama']) . ' beserta pesertanya?' . (FITUR_KAMAR_SHUTTLE ? ' Kamar dan shuttle mereka dilepas dan perlu dibagi ulang.' : '') . '"' : '' ?>><?= csrf_field() ?>
               <label class="sr-only" for="pt-<?= (int) $u['id'] ?>">Tanggal <?= h($u['nama']) ?></label>
               <select id="pt-<?= (int) $u['id'] ?>" name="tanggal"><?php foreach (event_dates() as $d2): ?><option value="<?= h($d2) ?>" <?= $d2 === $d ? 'selected' : '' ?>><?= h(tgl_pendek($d2)) ?></option><?php endforeach; ?></select>
               <button class="btn secondary small"<?= $u['foto'] ? ' disabled title="Sudah ada foto kegiatan"' : '' ?>>Pindah</button></form></td>

@@ -8,7 +8,7 @@
       <div class="inline-actions small" style="margin:0">
         <a href="<?= h(url('/admin/rekap/peserta?tanggal=' . $d)) ?>">Rekap peserta</a>
         <a href="<?= h(url('/admin/rekap/menginap?tanggal=' . $d)) ?>">Rekap menginap</a>
-        <a href="<?= h(url('/admin/shuttle?tanggal=' . $d)) ?>">Shuttle</a>
+        <?php if (FITUR_KAMAR_SHUTTLE): ?><a href="<?= h(url('/admin/shuttle?tanggal=' . $d)) ?>">Shuttle</a><?php endif; ?>
         <a href="<?= h(url('/admin/rekap/foto?tanggal=' . $d)) ?>">Rekap foto</a>
       </div>
     </div>

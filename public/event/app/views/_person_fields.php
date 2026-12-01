@@ -16,7 +16,7 @@ if ($inap === '1') { $inap = 'ya'; } elseif ($inap === '0') { $inap = 'tidak'; }
     <input type="tel" name="<?= h($n('hp')) ?>" value="<?= h($v('hp')) ?>" inputmode="numeric" autocomplete="off" data-validate="hp" placeholder="081234567890"></label>
 </div>
 <div class="fields two" style="margin-top:14px">
-  <div class="field"><span class="field-label" id="<?= h($idp) ?>-jk">Jenis kelamin <small>(untuk pembagian kamar)</small></span>
+  <div class="field"><span class="field-label" id="<?= h($idp) ?>-jk">Jenis kelamin<?= FITUR_KAMAR_SHUTTLE ? ' <small>(untuk pembagian kamar)</small>' : '' ?></span>
     <div class="choices" role="radiogroup" aria-labelledby="<?= h($idp) ?>-jk">
       <label class="choice"><input type="radio" name="<?= h($n('jk')) ?>" value="L" <?= $v('jk') === 'L' ? 'checked' : '' ?>><span>Laki-laki</span></label>
       <label class="choice"><input type="radio" name="<?= h($n('jk')) ?>" value="P" <?= $v('jk') === 'P' ? 'checked' : '' ?>><span>Perempuan</span></label>
@@ -29,7 +29,9 @@ if ($inap === '1') { $inap = 'ya'; } elseif ($inap === '0') { $inap = 'tidak'; }
     </div>
   </div>
 </div>
+<?php if (FITUR_KAMAR_SHUTTLE): ?>
 <label class="check small share-contact" style="margin-top:12px" <?= $inap === 'ya' ? '' : 'hidden' ?>>
   <input type="checkbox" name="<?= h($n('bagikan_kontak')) ?>" value="1" <?= $v('bagikan_kontak') === '1' ? 'checked' : '' ?>>
   <span>Boleh tampilkan No. HP/WA saya ke teman sekamar (untuk koordinasi check-in).</span>
 </label>
+<?php endif; ?>

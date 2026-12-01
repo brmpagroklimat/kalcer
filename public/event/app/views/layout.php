@@ -8,7 +8,7 @@ $curPath = '/' . trim((string) preg_replace('#^/event#', '', (string) parse_url(
 $adminNav = [
     '/admin' => 'Dashboard',
     'Instansi' => ['/admin/undangan' => 'Undangan & tanggal', '/admin/instansi' => 'Daftar instansi', '/admin/rekap' => 'Rekap'],
-    'Akomodasi' => ['/admin/kamar' => 'Kamar', '/admin/shuttle' => 'Shuttle'],
+    ...(FITUR_KAMAR_SHUTTLE ? ['Akomodasi' => ['/admin/kamar' => 'Kamar', '/admin/shuttle' => 'Shuttle']] : []),
     'Situs' => ['/admin/konten' => 'Jadwal & konten', '/' => 'Lihat situs publik'],
     'Masukan' => ['/admin/masukan' => 'Rekap masukan', '/admin/masukan/bagikan' => 'QR & tombol modul'],
     '/admin/pengaturan' => 'Pengaturan',
@@ -22,7 +22,7 @@ $adminPaling = static function (array $items) use ($adminAktif): ?string {
 };
 
 $flashes = take_flash();
-$v = '40';
+$v = '41';
 ?>
 <!doctype html>
 <html lang="id">

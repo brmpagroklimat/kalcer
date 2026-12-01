@@ -29,7 +29,9 @@ foreach ($byDate as $list) { foreach ($list as $p) { $names[$p['id']] = $p['nama
             <?= $p['menginap'] ? '<span class="badge inap">Menginap</span>' : '<span class="badge muted">Tidak menginap</span>' ?>
           </div>
           <div class="meta"><?= h(implode(' · ', array_filter([$p['jabatan'], $p['nip'] ? 'NIP ' . $p['nip'] : null, $p['jk'] === 'L' ? 'Laki-laki' : 'Perempuan', $p['hp']]))) ?></div>
-          <?php if ($p['menginap']): $km = kamar_peserta($p); ?>
+          <?php if ($p['menginap'] && !FITUR_KAMAR_SHUTTLE): ?>
+            <div class="kamar-info">Menginap di <b><?= h(HOTEL['nama']) ?></b>; kunci kamar di resepsionis. <a href="<?= h(HOTEL['maps']) ?>" target="_blank" rel="noopener">Peta ↗</a></div>
+          <?php elseif ($p['menginap']): $km = kamar_peserta($p); ?>
             <div class="kamar-info"><?php if (!$km): ?>Kamar: menunggu pembagian panitia<?php else: ?>
               <b>Kamar <?= h($km['nomor']) ?></b><?= $km['catatan'] ? ', ' . h($km['catatan']) : '' ?>.
               <?php if (!$km['teman']): ?>Sendiri.<?php else: ?>Sekamar dengan

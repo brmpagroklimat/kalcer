@@ -10,7 +10,7 @@ $nFoto = count($tahapAda);
 $langkah = [
     ['Registrasi', 'Kode ' . kode_instansi((int) $inst['id']) . ($tanggal ? ', ' . tgl($tanggal, true) : '') . '. Simpan link instansi; bila hilang, panitia bisa mengirim ulang link yang sama.', true, null],
     ['Data peserta', count($peserta) . ' peserta, ' . count($inap) . ' menginap. Bisa diubah/diganti sampai ' . tgl_jam(setting('batas_ganti')) . '.', count($peserta) > 0, '/saya/peserta'],
-    ['Kamar & shuttle', $inap ? "Info kamar: $nKamar dari " . count($inap) . " peserta; shuttle: $nShuttle dari " . count($inap) . ' (diumumkan panitia).' : 'Tidak ada peserta yang menginap.', !$inap || ($nKamar === count($inap) && $nShuttle === count($inap)), $inap ? '#akomodasi' : null],
+    FITUR_KAMAR_SHUTTLE ? ['Kamar & shuttle', $inap ? "Info kamar: $nKamar dari " . count($inap) . " peserta; shuttle: $nShuttle dari " . count($inap) . ' (diumumkan panitia).' : 'Tidak ada peserta yang menginap.', !$inap || ($nKamar === count($inap) && $nShuttle === count($inap)), $inap ? '#akomodasi' : null] : ['Hotel & shuttle', $inap ? count($inap) . ' peserta menginap di ' . HOTEL['nama'] . '. Kunci kamar di resepsionis; jadwal shuttle bus diinfokan kemudian.' : 'Tidak ada peserta yang menginap.', true, $inap ? '#akomodasi' : null],
     ['Foto kegiatan (Hari H)', "$nFoto dari " . count(TAHAP) . ' tahap terunggah. Foto wajib ber-watermark tanggal, jam, lokasi.', $nFoto === count(TAHAP), '/saya/foto'],
     ['Masukan untuk KALCER (Hari H)', ($nMasukan = (int) row('SELECT COUNT(*) n FROM masukan WHERE event_instansi_id = ?', [$inst['id']])['n'])
         ? "$nMasukan masukan terkirim. Terima kasih!" : 'Coba dan nilai keenam modul KALCER saat sesi (QR di layar, sekitar 15 menit).', $nMasukan > 0, '/masukan?src=sesi'],
@@ -42,7 +42,12 @@ $wa = static fn (?string $hp) => $hp ? '<a class="wa-link" href="https://wa.me/'
   </ol>
 </section>
 
-<?php if ($inap): ?>
+<?php if ($inap && !FITUR_KAMAR_SHUTTLE): ?>
+<section class="panel" id="akomodasi">
+  <h2>Hotel & shuttle (<?= count($inap) ?> peserta menginap)</h2>
+  <?= view('_hotel', ['tanggal' => $tanggal]) ?>
+</section>
+<?php elseif ($inap): ?>
 <section class="panel" id="akomodasi">
   <h2>Kamar & shuttle</h2>
   <div class="table-wrap"><table>
@@ -76,7 +81,7 @@ $wa = static fn (?string $hp) => $hp ? '<a class="wa-link" href="https://wa.me/'
     <h2>Info penting</h2>
     <?php if ($items = info_items()): ?>
       <dl class="info-list"><?php foreach ($items as $it): ?><dt><?= h($it['judul']) ?></dt><dd class="prewrap"><?= h($it['isi']) ?></dd><?php endforeach; ?></dl>
-    <?php else: ?><p class="muted small" style="margin:0">Info hotel, shuttle, dan lainnya akan diumumkan panitia di sini.</p><?php endif; ?>
+    <?php else: ?><p class="muted small" style="margin:0"><?= FITUR_KAMAR_SHUTTLE ? 'Info hotel, shuttle, dan lainnya' : 'Jadwal shuttle dan info lainnya' ?> akan diumumkan panitia di sini.</p><?php endif; ?>
     <p class="small" style="margin:12px 0 0">Ada pertanyaan? <?= hubungi_panitia('Halo panitia, kami dari ' . $inst['nama'] . ' (' . kode_instansi((int) $inst['id']) . ') ingin bertanya.') ?>.</p>
   </section>
   <section class="panel">

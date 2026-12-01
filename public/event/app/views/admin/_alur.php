@@ -38,28 +38,32 @@ $fase = [
         'kapan' => 'Sampai batas ganti peserta',
         'instansi' => [
             ['Ubah, ganti, atau batalkan peserta', null],
-            ['Lihat kamar & shuttle di tab Ringkasan', null],
+            ...(FITUR_KAMAR_SHUTTLE ? [['Lihat kamar & shuttle di tab Ringkasan', null]] : [['Yang menginap: baca info hotel di tab Ringkasan', null]]),
         ],
         'panitia' => [
-            ['Kamar 1: masukkan nomor kamar dari hotel', '/admin/kamar'],
-            ['Kamar 2: tambah tamu panitia/pejabat bila ada → Bagi otomatis → periksa', '/admin/kamar', 'Ubah lewat dropdown; ditolak bila penuh/beda jenis kelamin'],
-            ['Kamar 3: publikasikan kamar yang sudah final', '/admin/kamar'],
-            ['Kirim daftar menginap ke hotel', '/admin/rekap/menginap'],
-            ['Shuttle 1: tambah kendaraan (kapasitas, jam, supir & PIC Shuttle)', '/admin/shuttle'],
-            ['Shuttle 2: pilih kendaraan → centang penumpangnya (atau Bagi otomatis)', '/admin/shuttle', 'Satu orang hanya di satu kendaraan; ditolak bila melebihi kapasitas'],
-            ['Shuttle 3: publikasikan; kirim manifest ke supir & PIC Shuttle', '/admin/shuttle'],
+            ...(FITUR_KAMAR_SHUTTLE ? [
+                ['Kamar 1: masukkan nomor kamar dari hotel', '/admin/kamar'],
+                ['Kamar 2: tambah tamu panitia/pejabat bila ada → Bagi otomatis → periksa', '/admin/kamar', 'Ubah lewat dropdown; ditolak bila penuh/beda jenis kelamin'],
+                ['Kamar 3: publikasikan kamar yang sudah final', '/admin/kamar'],
+            ] : []),
+            ['Kirim daftar menginap ke hotel', '/admin/rekap/menginap', FITUR_KAMAR_SHUTTLE ? null : 'Kamar diatur hotel; kunci kamar diambil peserta di resepsionis'],
+            ...(FITUR_KAMAR_SHUTTLE ? [
+                ['Shuttle 1: tambah kendaraan (kapasitas, jam, supir & PIC Shuttle)', '/admin/shuttle'],
+                ['Shuttle 2: pilih kendaraan → centang penumpangnya (atau Bagi otomatis)', '/admin/shuttle', 'Satu orang hanya di satu kendaraan; ditolak bila melebihi kapasitas'],
+                ['Shuttle 3: publikasikan; kirim manifest ke supir & PIC Shuttle', '/admin/shuttle'],
+            ] : [['Umumkan jam shuttle bus Aston → lokasi lewat Info untuk instansi', '/admin/pengaturan']]),
         ],
     ],
     [
         'judul' => 'Hari H',
         'kapan' => '2 & 3 Desember',
         'instansi' => [
-            ['Naik shuttle sesuai jadwal (yang menginap)', null],
+            ['Yang menginap: naik shuttle bus dari hotel Aston ke lokasi sesuai jadwal', null],
             ['Unggah foto ber-watermark (tanggal, jam, lokasi) untuk 5 tahap: berangkat → tiba kembali', null],
             ['Coba keenam modul dengan wilayah sendiri, lalu nilai semuanya di form masukan (QR di layar)', null],
         ],
         'panitia' => [
-            ['Cek penumpang naik sesuai manifest shuttle', '/admin/shuttle'],
+            ...(FITUR_KAMAR_SHUTTLE ? [['Cek penumpang naik sesuai manifest shuttle', '/admin/shuttle']] : []),
             ['Pantau foto per tahap; ingatkan instansi yang belum lengkap via WhatsApp', '/admin/rekap/foto'],
             ['Bagikan tugas praktik 6 modul; tampilkan QR masukan, sisihkan ±5 menit praktik per modul + 15 menit mengisi', '/admin/masukan/bagikan'],
             ['Pantau masukan yang masuk', '/admin/masukan'],

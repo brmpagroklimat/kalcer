@@ -502,6 +502,18 @@ function provinsi_dari_kabkota(string $kabkota): string
  * substansi: pertanyaan khas modul (jawaban Sesuai / Sebagian / Tidak sesuai / Belum bisa menilai).
  * peta: true bila modul berbasis peta (butir "kejelasan peta & legenda" relevan).
  */
+/**
+ * Pembagian kamar & shuttle oleh panitia. Dimatikan sementara (menu & tampilan disembunyikan,
+ * kode dan data tetap ada). Ubah ke true untuk mengaktifkan lagi.
+ */
+const FITUR_KAMAR_SHUTTLE = false;
+/** Info hotel untuk peserta yang menginap (ditampilkan selama FITUR_KAMAR_SHUTTLE mati). */
+const HOTEL = [
+    'nama' => 'Aston Priority Simatupang Hotel & Conference Center',
+    'alamat' => 'Jl. TB Simatupang No. Kav. 9, RT.2/RW.2, Kebagusan, Ps. Minggu, Kota Jakarta Selatan, DKI Jakarta 12520',
+    'maps' => 'https://maps.app.goo.gl/1JGxhoJASw4nbem79',
+];
+
 const MODUL = [
     'air' => ['nama' => 'Neraca Air & Irigasi', 'url' => 'https://air.agroklimat.id',
         'isi' => 'Kalkulator kebutuhan air spesifik lokasi dan kebutuhan irigasi.',

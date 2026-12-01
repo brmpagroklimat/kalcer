@@ -41,7 +41,7 @@
   $perMalam = [];
   foreach ($rows as $p) { $perMalam[$p['tanggal']][] = $p; }
 ?>
-  <div class="panel-head"><p class="muted" style="margin:0"><?= count($rows) ?> orang menginap (termasuk tamu panitia). Atur kamar di menu <a href="<?= h(url('/admin/kamar')) ?>">Kamar</a> dan antar-jemput di menu <a href="<?= h(url('/admin/shuttle')) ?>">Shuttle</a>.</p>
+  <div class="panel-head"><p class="muted" style="margin:0"><?= count($rows) ?> orang menginap (termasuk tamu panitia).<?php if (FITUR_KAMAR_SHUTTLE): ?> Atur kamar di menu <a href="<?= h(url('/admin/kamar')) ?>">Kamar</a> dan antar-jemput di menu <a href="<?= h(url('/admin/shuttle')) ?>">Shuttle</a>.<?php else: ?> Kirim daftar ini ke hotel <?= h(HOTEL['nama']) ?>.<?php endif; ?></p>
     <a class="btn small secondary" href="<?= h(url('/admin/ekspor/menginap.csv') . ($tanggal ? '?tanggal=' . $tanggal : '')) ?>">Unduh CSV</a></div>
   <?php if (!$rows): ?><p class="muted">Belum ada peserta yang menginap.</p><?php endif; ?>
   <?php foreach ($perMalam as $d => $list): $l = count(array_filter($list, static fn ($p) => $p['jk'] === 'L')); ?>
@@ -51,13 +51,13 @@
         <div class="stat"><b><?= count($list) ?></b><span>peserta menginap</span></div>
         <div class="stat"><b><?= $l ?></b><span>laki-laki</span></div>
         <div class="stat"><b><?= count($list) - $l ?></b><span>perempuan</span></div>
-        <div class="stat"><b><?= count(array_filter($list, static fn ($p) => $p['kamar'] === null)) ?></b><span>belum dapat kamar</span></div>
+        <?php if (FITUR_KAMAR_SHUTTLE): ?><div class="stat"><b><?= count(array_filter($list, static fn ($p) => $p['kamar'] === null)) ?></b><span>belum dapat kamar</span></div><?php endif; ?>
       </div>
       <div class="table-wrap"><table>
-        <thead><tr><th>#</th><th>Kamar</th><th>Nama</th><th>Jenis kelamin</th><th>Instansi / keterangan</th><th>HP</th></tr></thead>
+        <thead><tr><th>#</th><?php if (FITUR_KAMAR_SHUTTLE): ?><th>Kamar</th><?php endif; ?><th>Nama</th><th>Jenis kelamin</th><th>Instansi / keterangan</th><th>HP</th></tr></thead>
         <tbody>
         <?php foreach ($list as $n => $p): ?>
-          <tr><td class="num"><?= $n + 1 ?></td><td><?= $p['kamar'] !== null ? '<b>' . h($p['kamar']) . '</b>' : '<span class="badge warn">Belum</span>' ?></td>
+          <tr><td class="num"><?= $n + 1 ?></td><?php if (FITUR_KAMAR_SHUTTLE): ?><td><?= $p['kamar'] !== null ? '<b>' . h($p['kamar']) . '</b>' : '<span class="badge warn">Belum</span>' ?></td><?php endif; ?>
             <td><b><?= h($p['nama']) ?></b><?= $p['tipe'] === 'tamu' ? ' <span class="chip">Tamu</span>' : '' ?></td><td><?= h(jk_label($p['jk'])) ?></td>
             <td><?= $p['instansi_id'] ? '<a href="' . h(url('/admin/instansi/' . $p['instansi_id'])) . '">' . h($p['instansi']) . '</a>' : h($p['instansi']) ?></td><td><?= h($p['hp']) ?></td></tr>
         <?php endforeach; ?>

@@ -13,7 +13,11 @@ $tanggal = $tanggal ?? null;
   </div>
   <div class="panel">
     <h2>Menginap & transport</h2>
+    <?php if (FITUR_KAMAR_SHUTTLE): ?>
     <p>Hotel disediakan panitia untuk malam sebelum acara<?= $tanggal ? ': <b>malam ' . h(malam_menginap($tanggal)) . '</b>' : '' ?>. Peserta yang menginap diantar shuttle dari hotel ke lokasi.</p>
+    <?php else: ?>
+    <?= view('_hotel', ['tanggal' => $tanggal]) ?>
+    <?php endif; ?>
     <p class="small muted">Biaya perjalanan (BBM, tol, kendaraan umum) diganti at cost sesuai struk dan ditransfer ke satu rekening per instansi.</p>
   </div>
 </div>
@@ -25,5 +29,5 @@ $tanggal = $tanggal ?? null;
     </dl>
   </div>
 <?php else: ?>
-  <p class="small muted">Detail hotel, shuttle, dan info lain akan diumumkan panitia di halaman ini.</p>
+  <p class="small muted"><?= FITUR_KAMAR_SHUTTLE ? 'Detail hotel, shuttle, dan info lain' : 'Jadwal shuttle dan info lain' ?> akan diumumkan panitia di halaman ini.</p>
 <?php endif; ?>

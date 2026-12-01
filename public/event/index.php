@@ -156,6 +156,11 @@ $routes = [
     ['GET', '/admin/ekspor/(peserta|menginap|reimburse)\.csv', 'admin_ekspor'],
 ];
 
+if (!FITUR_KAMAR_SHUTTLE) {
+    // Menu kamar & shuttle disembunyikan sementara; handler tetap ada.
+    $routes = array_values(array_filter($routes, static fn ($r) => !preg_match('#^/admin/(kamar|shuttle)(/|$)#', $r[1])));
+}
+
 foreach ($routes as [$m, $pattern, $handler]) {
     if ($m === $method && preg_match('#^' . $pattern . '$#', $path, $match)) {
         array_shift($match);

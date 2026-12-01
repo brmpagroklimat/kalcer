@@ -570,3 +570,6 @@ form.masukan { overflow-x: clip; }
 @media (max-width: 519px) { .cards.cards-5 { grid-template-columns: 1fr; } }
 .lead-list { margin: -6px 0 22px; padding-left: 20px; color: var(--muted); }
 .lead-list li + li { margin-top: 4px; }
+.hotel-info .hotel-nama { margin: 0 0 8px; }
+.hotel-poin { margin: 0 0 12px; padding-left: 20px; }
+.hotel-poin li + li { margin-top: 4px; }

@@ -186,9 +186,9 @@ function admin_undangan_ubah(string $id): void
     q('UPDATE undangan SET tanggal = ? WHERE id = ?', [$tanggal, $u['id']]);
     // Kamar dan shuttle per malam/hari, jadi dilepas dan perlu dibagi ulang.
     q('UPDATE peserta SET tanggal = ?, kamar_id = NULL, shuttle_id = NULL WHERE instansi_id = ?', [$tanggal, $instId]);
-    log_riwayat($instId, 'pindah_tanggal', 'Panitia memindah tanggal dari ' . tgl($u['tanggal']) . ' ke ' . tgl($tanggal) . '; kamar & shuttle perlu dibagi ulang');
+    log_riwayat($instId, 'pindah_tanggal', 'Panitia memindah tanggal dari ' . tgl($u['tanggal']) . ' ke ' . tgl($tanggal) . (FITUR_KAMAR_SHUTTLE ? '; kamar & shuttle perlu dibagi ulang' : ''));
     db()->commit();
-    flash('ok', $u['nama'] . ' dan ' . $n . ' pesertanya dipindah ke ' . tgl($tanggal) . '. Kamar & shuttle mereka dilepas, bagi ulang di menu Kamar dan Shuttle.');
+    flash('ok', $u['nama'] . ' dan ' . $n . ' pesertanya dipindah ke ' . tgl($tanggal) . '.' . (FITUR_KAMAR_SHUTTLE ? ' Kamar & shuttle mereka dilepas, bagi ulang di menu Kamar dan Shuttle.' : ''));
     redirect('/admin/undangan');
 }
 
