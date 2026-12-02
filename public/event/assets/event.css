@@ -578,3 +578,6 @@ form.masukan { overflow-x: clip; }
 .grup-wa > div { flex: 1 1 280px; }
 .btn.wa { background: #1fa855; border-color: #1fa855; color: #fff; }
 .btn.wa:hover { background: #178a45; border-color: #178a45; }
+.drive-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; margin-top: 10px; }
+@media (max-width: 640px) { .drive-row { grid-template-columns: 1fr; } }
+.drive-embed { width: 100%; height: 480px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }

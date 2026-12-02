@@ -15,6 +15,7 @@ function publik_beranda(): void
         'nMateri' => (int) row('SELECT COUNT(*) n FROM materi')['n'],
         'jadwal' => jadwal_ada(),
         'nFoto' => (int) row('SELECT COUNT(*) n FROM galeri')['n'],
+        'nDrive' => count(galeri_drive()),
     ], ['nav' => 'beranda']);
 }
 
@@ -66,7 +67,45 @@ function galeri_albums(): array
 
 function publik_galeri(): void
 {
-    render('publik/galeri', 'Galeri', ['albums' => galeri_albums()], ['nav' => 'galeri']);
+    render('publik/galeri', 'Galeri', ['albums' => galeri_albums(), 'drive' => galeri_drive()], ['nav' => 'galeri']);
+}
+
+/** Folder Google Drive dokumentasi: [{judul, link}], diisi panitia di /admin/konten. */
+function galeri_drive(): array
+{
+    $l = json_decode(setting('galeri_drive'), true);
+    return is_array($l) ? array_values(array_filter($l, static fn ($i) => is_array($i) && ($i['link'] ?? '') !== '')) : [];
+}
+
+/** ID folder dari link Google Drive (untuk tampilan grid tersemat), atau null. */
+function drive_folder_id(string $link): ?string
+{
+    if (preg_match('#drive\.google\.com/(?:drive/(?:u/\d+/)?folders/|open\?id=)([A-Za-z0-9_-]{10,})#', $link, $m)) {
+        return $m[1];
+    }
+    return null;
+}
+
+function admin_galeri_drive_simpan(): void
+{
+    require_admin();
+    $judul = (array) ($_POST['drive_judul'] ?? []);
+    $link = (array) ($_POST['drive_link'] ?? []);
+    $out = [];
+    foreach ($link as $i => $l) {
+        $l = trim((string) $l);
+        $j = trim((string) ($judul[$i] ?? ''));
+        if ($l === '') {
+            continue;
+        }
+        if (!preg_match('#^https://\S+$#i', $l)) {
+            throw new UserError('Link folder harus diawali https:// (salin dari tombol Bagikan di Google Drive).');
+        }
+        $out[] = ['judul' => mb_substr($j !== '' ? $j : 'Dokumentasi', 0, 120), 'link' => $l];
+    }
+    set_setting('galeri_drive', json_encode($out, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+    flash('ok', $out ? count($out) . ' folder Google Drive disimpan.' : 'Link Google Drive dikosongkan.');
+    redirect('/admin/konten#galeri');
 }
 
 function media_materi(string $id): void

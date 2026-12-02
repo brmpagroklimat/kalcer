@@ -193,6 +193,7 @@ const SETTING_DEFAULTS = [
     'kamar_dipublikasikan' => '0',
     'info_tambahan' => '',
     'jadwal_link' => '',
+    'galeri_drive' => '[]',
     'jadwal_file' => '',
     'jadwal_ext' => '',
     'jadwal_nama' => '',

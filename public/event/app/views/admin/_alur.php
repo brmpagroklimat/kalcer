@@ -68,7 +68,7 @@ $fase = [
             ['Pantau foto per tahap; ingatkan instansi yang belum lengkap via WhatsApp', '/admin/rekap/foto'],
             ['Bagikan tugas praktik 6 modul; tampilkan QR masukan, sisihkan ±5 menit praktik per modul + 15 menit mengisi', '/admin/masukan/bagikan'],
             ['Pantau masukan yang masuk', '/admin/masukan'],
-            ['Unggah dokumentasi ke galeri', '/admin/konten'],
+            ['Tempel link folder Google Drive dokumentasi (atau unggah foto) di galeri', '/admin/konten'],
         ],
     ],
     [

@@ -146,6 +146,7 @@ $routes = [
     ['GET', '/admin/shuttle/manifest\.csv', 'admin_shuttle_csv'],
     ['GET', '/admin/konten', 'admin_konten'],
     ['POST', '/admin/jadwal', 'admin_jadwal_simpan'],
+    ['POST', '/admin/galeri-drive', 'admin_galeri_drive_simpan'],
     ['POST', '/admin/materi', 'admin_materi_tambah'],
     ['POST', '/admin/materi/(\d+)/hapus', 'admin_materi_hapus'],
     ['POST', '/admin/galeri', 'admin_galeri_tambah'],

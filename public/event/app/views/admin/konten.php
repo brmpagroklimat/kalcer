@@ -45,6 +45,19 @@
 
 <section class="panel" id="galeri">
   <h2>Galeri foto</h2>
+  <h3 style="margin-top:6px">Folder Google Drive</h3>
+  <p class="small muted" style="margin-top:0">Cukup tempel link folder, tidak perlu mengunggah foto satu per satu. Di Google Drive: klik kanan folder → <b>Bagikan</b> → Akses umum <b>"Siapa saja yang memiliki link"</b> (Pelihat) → <b>Salin link</b>. Isi foldernya tampil di menu <a href="<?= h(url('/galeri')) ?>">Galeri</a>.</p>
+  <form method="post" action="<?= h(url('/admin/galeri-drive')) ?>" autocomplete="off"><?= csrf_field() ?>
+    <?php $dr = galeri_drive(); $baris = max(2, count($dr) + 1); for ($i = 0; $i < $baris; $i++): $d = $dr[$i] ?? ['judul' => '', 'link' => '']; ?>
+      <div class="fields drive-row">
+        <label class="field"><span>Judul</span><input type="text" name="drive_judul[]" maxlength="120" value="<?= h($d['judul']) ?>" placeholder="<?= $i === 0 ? 'Hari 1, 2 Desember 2026' : ($i === 1 ? 'Hari 2, 3 Desember 2026' : 'Judul folder') ?>"></label>
+        <label class="field"><span>Link folder Google Drive</span><input type="url" name="drive_link[]" value="<?= h($d['link']) ?>" placeholder="https://drive.google.com/drive/folders/…"></label>
+      </div>
+    <?php endfor; ?>
+    <p class="small muted" style="margin:6px 0 0">Kosongkan link untuk menghapus. Perlu folder lagi? Simpan dulu, baris kosong baru akan muncul.</p>
+    <div class="actions"><button class="btn small deep">Simpan folder</button></div>
+  </form>
+  <h3 style="margin-top:22px">Atau unggah foto langsung <small class="muted" style="font-weight:400">(opsional)</small></h3>
   <form class="js-gallery" method="post" enctype="multipart/form-data" action="<?= h(url('/admin/galeri')) ?>"><?= csrf_field() ?>
     <div class="fields two">
       <label class="field"><span>Album</span><input type="text" name="album" list="album-list" maxlength="120" required placeholder="Hari 1, 2 Desember 2026">
