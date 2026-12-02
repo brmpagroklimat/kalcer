@@ -134,7 +134,7 @@
   document.querySelectorAll('input[type=file][data-max]').forEach(function (input) {
     input.addEventListener('change', function () {
       var max = +input.dataset.max, big = Array.prototype.filter.call(input.files, function (f) { return f.size > max; });
-      input.setCustomValidity(big.length ? big[0].name + ' berukuran ' + (big[0].size / 1048576).toFixed(1).replace('.', ',') + ' MB. Maksimal ' + Math.round(max / 1048576) + ' MB per file.' : '');
+      input.setCustomValidity(big.length ? big[0].name + ' berukuran ' + (big[0].size / 1048576).toFixed(1).replace('.', ',') + ' MB. Maksimal ' + String(Math.round(max / 104857.6) / 10).replace('.', ',') + ' MB per file.' : '');
       if (big.length) input.reportValidity();
     });
   });

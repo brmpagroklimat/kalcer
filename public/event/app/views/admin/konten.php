@@ -8,7 +8,7 @@
   <form method="post" enctype="multipart/form-data" action="<?= h(url('/admin/jadwal')) ?>"><?= csrf_field() ?>
     <div class="fields two">
       <label class="field"><span>Link jadwal</span><input type="url" required name="jadwal_link" value="<?= h($jadwal['link']) ?>" placeholder="https://docs.google.com/document/d/…"></label>
-      <label class="field"><span>File jadwal <small>(opsional; PDF/JPG/PNG, maks. 2 MB)</small></span><input type="file" name="jadwal_file" accept=".pdf,.jpg,.jpeg,.png" data-max="<?= MAX_KONTEN ?>">
+      <label class="field"><span>File jadwal <small>(opsional; PDF/JPG/PNG, maks. 2,5 MB)</small></span><input type="file" name="jadwal_file" accept=".pdf,.jpg,.jpeg,.png" data-max="<?= MAX_MATERI ?>">
         <?php if ($jadwal['file']): ?><small>Sekarang: <a href="<?= h(url('/media/jadwal')) ?>" target="_blank" rel="noopener"><?= h($jadwal['nama']) ?></a>. Pilih file baru untuk mengganti.</small><?php endif; ?></label>
     </div>
     <?php if ($jadwal['file']): ?><label class="check small" style="margin-top:10px"><input type="checkbox" name="hapus_file" value="1"> Hapus file jadwal</label><?php endif; ?>
@@ -35,8 +35,8 @@
   <form method="post" enctype="multipart/form-data" action="<?= h(url('/admin/materi')) ?>"><?= csrf_field() ?>
     <div class="fields two">
       <label class="field"><span>Judul</span><input type="text" name="judul" maxlength="200" required placeholder="Paparan Kepala BRMP Agroklimat"></label>
-      <label class="field"><span>File</span><input type="file" name="file" required accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.zip,.jpg,.jpeg,.png,.mp4" data-max="<?= MAX_KONTEN ?>">
-        <small>PDF, PowerPoint, Word, Excel, ZIP, JPG/PNG, atau MP4. Maksimal 2 MB per file.</small></label>
+      <label class="field"><span>File</span><input type="file" name="file" required accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.zip,.jpg,.jpeg,.png,.mp4" data-max="<?= MAX_MATERI ?>">
+        <small>PDF, PowerPoint, Word, Excel, ZIP, JPG/PNG, atau MP4. Maksimal 2,5 MB per file.</small></label>
       <label class="field" style="grid-column:1/-1"><span>Keterangan <small>(opsional)</small></span><input type="text" name="deskripsi" maxlength="500"></label>
     </div>
     <div class="actions"><button class="btn deep">Unggah materi</button></div>
