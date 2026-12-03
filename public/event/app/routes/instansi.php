@@ -31,7 +31,11 @@ function own_peserta(array $inst, string $id): array
 /** Satu instansi hanya ikut satu tanggal: tanggal yang dipilih saat mendaftar. */
 function instansi_tanggal(int $instansiId): ?string
 {
-    $r = row('SELECT tanggal FROM peserta WHERE instansi_id = ? ORDER BY id LIMIT 1', [$instansiId]);
+    // Dari peserta; bila semua peserta sudah dihapus panitia, dari daftar undangan atau foto
+    // yang sudah ada, supaya instansi tetap bisa menambah peserta baru dan mengunggah foto.
+    $r = row('SELECT tanggal FROM peserta WHERE instansi_id = ? ORDER BY id LIMIT 1', [$instansiId])
+        ?? row('SELECT tanggal FROM undangan WHERE instansi_id = ? LIMIT 1', [$instansiId])
+        ?? row('SELECT tanggal FROM evidence WHERE instansi_id = ? ORDER BY id LIMIT 1', [$instansiId]);
     return $r ? $r['tanggal'] : null;
 }
 
@@ -40,6 +44,11 @@ function peserta_by_date(int $instansiId): array
     $out = [];
     if ($t = instansi_tanggal($instansiId)) {
         $out[$t] = [];
+    } else {
+        // Tanpa peserta dan tanpa undangan: tampilkan semua tanggal agar peserta bisa ditambah lagi.
+        foreach (event_dates() as $d) {
+            $out[$d] = [];
+        }
     }
     foreach (rows('SELECT * FROM peserta WHERE instansi_id = ? ORDER BY tanggal, aktif DESC, id', [$instansiId]) as $p) {
         $out[$p['tanggal']][] = $p;
