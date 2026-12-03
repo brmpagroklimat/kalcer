@@ -396,3 +396,49 @@ function inst_ajukan(): void
     flash('ok', ($tambahan ? 'Bukti tambahan diajukan.' : 'Reimburse diajukan.') . ' Panitia akan memverifikasi bukti Anda.');
     redirect('/saya/biaya');
 }
+
+/** Unggah atau ganti surat tugas (opsional, PDF maks. 1 MB). */
+function inst_surat_tugas(): void
+{
+    $inst = require_instansi();
+    if (!can_upload()) {
+        throw new UserError('Batas unggah sudah lewat.');
+    }
+    $saved = store_surat_tugas($_FILES['surat_tugas'] ?? [], (int) $inst['id']);
+    q('UPDATE instansi SET surat_tugas = ?, surat_tugas_nama = ?, surat_tugas_at = NOW() WHERE id = ?', [$saved['file'], $saved['nama'], $inst['id']]);
+    if ($inst['surat_tugas']) {
+        delete_upload($inst['surat_tugas']);
+    }
+    log_riwayat((int) $inst['id'], 'surat_tugas', ($inst['surat_tugas'] ? 'Mengganti' : 'Mengunggah') . ' surat tugas (' . $saved['nama'] . ')');
+    flash('ok', 'Surat tugas tersimpan.');
+    redirect('/saya#langkah');
+}
+
+function inst_hapus_surat_tugas(): void
+{
+    $inst = require_instansi();
+    if (!can_upload()) {
+        throw new UserError('Batas unggah sudah lewat.');
+    }
+    if ($inst['surat_tugas']) {
+        q('UPDATE instansi SET surat_tugas = NULL, surat_tugas_nama = NULL, surat_tugas_at = NULL WHERE id = ?', [$inst['id']]);
+        delete_upload($inst['surat_tugas']);
+        log_riwayat((int) $inst['id'], 'surat_tugas', 'Menghapus surat tugas');
+    }
+    flash('ok', 'Surat tugas dihapus.');
+    redirect('/saya#langkah');
+}
+
+/** Surat tugas hanya untuk panitia dan instansi pemiliknya. */
+function serve_surat_tugas(string $id): void
+{
+    $i = row('SELECT id, surat_tugas FROM instansi WHERE id = ?', [(int) $id]);
+    if (!$i || !$i['surat_tugas']) {
+        not_found();
+    }
+    $inst = current_instansi();
+    if (!current_admin() && (!$inst || (int) $inst['id'] !== (int) $i['id'])) {
+        forbidden();
+    }
+    send_file($i['surat_tugas'], 'application/pdf', kode_instansi((int) $i['id']) . '-surat-tugas.pdf');
+}

@@ -10,6 +10,7 @@ $nFoto = count($tahapAda);
 $langkah = [
     ['Registrasi', 'Kode ' . kode_instansi((int) $inst['id']) . ($tanggal ? ', ' . tgl($tanggal, true) : '') . '. Simpan link instansi; bila hilang, panitia bisa mengirim ulang link yang sama.', true, null],
     ['Data peserta', count($peserta) . ' peserta, ' . count($inap) . ' menginap. Bisa diubah/diganti sampai ' . tgl_jam(setting('batas_ganti')) . '.', count($peserta) > 0, '/saya/peserta'],
+    ['Surat tugas', $inst['surat_tugas'] ? 'Terunggah ' . tgl_jam($inst['surat_tugas_at']) . '.' : 'Unggah surat tugas bila ada. PDF, maksimal 1 MB.', (bool) $inst['surat_tugas'], null, 'surat'],
     FITUR_KAMAR_SHUTTLE ? ['Kamar & shuttle', $inap ? "Info kamar: $nKamar dari " . count($inap) . " peserta; shuttle: $nShuttle dari " . count($inap) . ' (diumumkan panitia).' : 'Tidak ada peserta yang menginap.', !$inap || ($nKamar === count($inap) && $nShuttle === count($inap)), $inap ? '#akomodasi' : null] : ['Hotel & shuttle', $inap ? count($inap) . ' peserta menginap di ' . HOTEL['nama'] . '. Kunci kamar di resepsionis; jadwal shuttle bus diinfokan kemudian.' : 'Tidak ada peserta yang menginap.', true, $inap ? '#akomodasi' : null],
     ['Foto kegiatan (Hari H)', "$nFoto dari " . count(TAHAP) . ' tahap terunggah. Foto wajib ber-watermark tanggal, jam, lokasi.', $nFoto === count(TAHAP), '/saya/foto'],
     ['Masukan untuk KALCER (Hari H)', ($nMasukan = (int) row('SELECT COUNT(*) n FROM masukan WHERE event_instansi_id = ?', [$inst['id']])['n'])
@@ -18,7 +19,7 @@ $langkah = [
 ];
 $sekarang = null;
 foreach ($langkah as $i => $l) {
-    if (!$l[2]) { $sekarang = $i; break; }
+    if (!$l[2] && empty($l[4])) { $sekarang = $i; break; }
 }
 $mobil = [];
 foreach ($akomodasi as $a) {
@@ -31,13 +32,26 @@ $wa = static fn (?string $hp) => $hp ? '<a class="wa-link" href="https://wa.me/'
 
 <?= view('_grup_wa', ['tanggal' => $tanggal]) ?>
 
-<section class="panel">
+<section class="panel" id="langkah">
   <h2>Langkah instansi</h2>
   <ol class="inst-steps">
-    <?php foreach ($langkah as $i => [$judul, $ket, $done, $href]): ?>
+    <?php foreach ($langkah as $i => [$judul, $ket, $done, $href]): $jenis = $langkah[$i][4] ?? null; ?>
       <li class="<?= $done ? 'done' : ($i === $sekarang ? 'now' : '') ?>">
         <span class="num" aria-hidden="true"><?= $done ? '✓' : $i + 1 ?></span>
-        <span class="isi"><b><?= h($judul) ?></b><?= $i === $sekarang ? ' <span class="badge warn">Langkah berikutnya</span>' : '' ?><span class="small"><?= h($ket) ?></span>
+        <span class="isi"><b><?= h($judul) ?></b><?= $i === $sekarang ? ' <span class="badge warn">Langkah berikutnya</span>' : '' ?><?= $jenis ? ' <span class="badge muted">Opsional</span>' : '' ?><span class="small"><?= h($ket) ?></span>
+          <?php if ($jenis === 'surat'): ?><span class="surat-tugas">
+            <?php if ($inst['surat_tugas']): ?>
+              <a class="small" href="<?= h(url('/file/s/' . $inst['id'])) ?>" target="_blank" rel="noopener">Lihat <?= h($inst['surat_tugas_nama'] ?: 'surat tugas') ?></a>
+            <?php endif; ?>
+            <?php if (can_upload()): ?>
+              <form method="post" enctype="multipart/form-data" action="<?= h(url('/saya/surat-tugas')) ?>"><?= csrf_field() ?>
+                <label class="sr-only" for="surat-tugas">File surat tugas (PDF, maks. 1 MB)</label>
+                <input id="surat-tugas" type="file" name="surat_tugas" accept="application/pdf,.pdf" required data-max="<?= MAX_SURAT ?>">
+                <button class="btn small secondary"><?= $inst['surat_tugas'] ? 'Ganti' : 'Unggah' ?></button>
+              </form>
+              <?php if ($inst['surat_tugas']): ?><form method="post" action="<?= h(url('/saya/surat-tugas/hapus')) ?>" data-confirm="Hapus surat tugas?"><?= csrf_field() ?><button class="linkbtn danger-link small">Hapus</button></form><?php endif; ?>
+            <?php endif; ?>
+          </span><?php endif; ?>
           <?php if ($href): ?><a class="small" href="<?= h(str_starts_with($href, '#') ? $href : url($href)) ?>"><?= str_starts_with($href, '#') ? 'Lihat di bawah' : 'Buka' ?></a><?php endif; ?></span>
       </li>
     <?php endforeach; ?>

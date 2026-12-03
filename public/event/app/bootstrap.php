@@ -6,7 +6,7 @@ date_default_timezone_set('Asia/Jakarta');
 mb_internal_encoding('UTF-8');
 
 const APP_DIR = __DIR__;
-const SCHEMA_VERSION = '13';
+const SCHEMA_VERSION = '14';
 
 // Tahap foto evidence, urut sesuai perjalanan.
 const TAHAP = [
@@ -137,6 +137,10 @@ function migrate(): void
             db()->exec("ALTER TABLE `$t` DROP COLUMN pp");
         }
     }
+    // v14: surat tugas instansi (opsional, satu PDF per instansi).
+    ensure_column('instansi', 'surat_tugas', 'VARCHAR(255) NULL');
+    ensure_column('instansi', 'surat_tugas_nama', 'VARCHAR(200) NULL');
+    ensure_column('instansi', 'surat_tugas_at', 'DATETIME NULL');
     // v6: status "Dibayar sebagian" (pembayaran dicicil).
     db()->exec("ALTER TABLE instansi MODIFY reimburse_status ENUM('draft','diajukan','diverifikasi','sebagian','dibayar') NOT NULL DEFAULT 'draft'");
     // v5: publikasi per kamar. Pengaturan lama "semua dipublikasikan" dipindah ke tiap kamar.

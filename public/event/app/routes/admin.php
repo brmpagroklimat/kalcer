@@ -366,7 +366,8 @@ function hapus_instansi(array $inst): void
     $files = array_merge(
         array_column(rows('SELECT file FROM evidence WHERE instansi_id = ?', [$inst['id']]), 'file'),
         array_column(rows('SELECT file FROM biaya WHERE instansi_id = ?', [$inst['id']]), 'file'),
-        array_column(rows('SELECT file FROM pembayaran WHERE instansi_id = ? AND file IS NOT NULL', [$inst['id']]), 'file')
+        array_column(rows('SELECT file FROM pembayaran WHERE instansi_id = ? AND file IS NOT NULL', [$inst['id']]), 'file'),
+        $inst['surat_tugas'] ? [$inst['surat_tugas']] : []
     );
     q('DELETE FROM instansi WHERE id = ?', [$inst['id']]);
     foreach ($files as $f) {
@@ -449,6 +450,10 @@ function admin_evidence_zip(string $id): void
             $zip->addFile(file_path($b['file']), "$base/$name");
         }
         $csv[] = ['Biaya', $b['tanggal'], JENIS_BIAYA[$b['jenis']] . ($b['keterangan'] ? ': ' . $b['keterangan'] : ''), '', $b['created_at'], '', '', $b['nominal'], $b['status'], $name];
+    }
+    if ($inst['surat_tugas'] && is_file(file_path($inst['surat_tugas']))) {
+        $zip->addFile(file_path($inst['surat_tugas']), "$base/surat-tugas.pdf");
+        $csv[] = ['Surat tugas', '', $inst['surat_tugas_nama'], '', $inst['surat_tugas_at'], '', '', '', '', 'surat-tugas.pdf'];
     }
     $zip->addFromString("$base/daftar-file.csv", csv_string($csv));
     $zip->close();

@@ -9,6 +9,7 @@ const MAX_KONTEN = 2 * 1024 * 1024; // foto galeri
 const MAX_MATERI = 2621440; // materi & file jadwal
 /** Batas foto dokumentasi peserta; peserta mengecilkan sendiri foto yang lebih besar. */
 const MAX_EVIDENCE = 1024 * 1024;
+const MAX_SURAT = 1048576; // surat tugas instansi (PDF)
 
 function upload_root(): string
 {
@@ -119,6 +120,35 @@ function gps_decimal(array $parts, string $ref): ?float
     }
     $d = $f($parts[0]) + $f($parts[1]) / 60 + $f($parts[2]) / 3600;
     return in_array($ref, ['S', 'W'], true) ? -$d : $d;
+}
+
+/** Surat tugas instansi: hanya PDF, maksimal 1 MB. @return array{file:string,nama:string} */
+function store_surat_tugas(array $f, int $instansiId): array
+{
+    if (($f['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+        throw new UserError('Pilih file surat tugas (PDF) terlebih dahulu.');
+    }
+    if (in_array($f['error'], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
+        throw new UserError('Surat tugas maksimal 1 MB. Kompres PDF-nya dulu.');
+    }
+    if ($f['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($f['tmp_name'])) {
+        throw new UserError('Upload gagal. Coba lagi.');
+    }
+    if ($f['size'] > MAX_SURAT) {
+        throw new UserError('Surat tugas maksimal 1 MB (file ini ' . ukuran((int) $f['size']) . '). Kompres PDF-nya dulu.');
+    }
+    if (((new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']) ?: '') !== 'application/pdf') {
+        throw new UserError('Surat tugas harus berupa PDF.');
+    }
+    $rel = $instansiId . '/surat/' . date('Ymd-His') . '-' . bin2hex(random_bytes(6)) . '.pdf';
+    $dir = upload_root() . '/' . dirname($rel);
+    if (!is_dir($dir) && !mkdir($dir, 0750, true)) {
+        throw new RuntimeException('Folder upload tidak bisa dibuat.');
+    }
+    if (!move_uploaded_file($f['tmp_name'], upload_root() . '/' . $rel)) {
+        throw new RuntimeException('Gagal menyimpan file.');
+    }
+    return ['file' => $rel, 'nama' => mb_substr(basename((string) $f['name']), 0, 200)];
 }
 
 function file_path(string $rel): string

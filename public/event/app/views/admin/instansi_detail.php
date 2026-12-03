@@ -16,6 +16,7 @@ $waHp = preg_replace('/^0/', '62', ltrim($inst['hp'], '+'));
   </div>
 </div>
 <p class="muted"><?= h(wilayah($inst)) ?>. PIC <?= h($inst['koordinator']) ?>, <a href="https://wa.me/<?= h($waHp) ?>" target="_blank" rel="noopener"><?= h($inst['hp']) ?></a><?= $inst['email'] ? ', ' . h($inst['email']) : '' ?>. Registrasi <?= h(tgl_jam($inst['created_at'])) ?>.</p>
+<p class="small" style="margin-top:-6px">Surat tugas: <?= $inst['surat_tugas'] ? '<a href="' . h(url('/file/s/' . $inst['id'])) . '" target="_blank" rel="noopener">Lihat PDF</a> <span class="muted">(' . h($inst['surat_tugas_nama'] ?: 'surat tugas') . ', ' . h(tgl_jam($inst['surat_tugas_at'])) . ')</span>' : '<span class="muted">belum diunggah (opsional)</span>' ?></p>
 
 <?php if ($newLink): ?>
   <div class="panel" style="border-color:var(--deep)">

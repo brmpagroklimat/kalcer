@@ -96,6 +96,9 @@ $routes = [
     ['POST', '/saya/biaya', 'inst_tambah_biaya'],
     ['POST', '/saya/biaya/(\d+)/hapus', 'inst_hapus_biaya'],
     ['POST', '/saya/ajukan', 'inst_ajukan'],
+    ['POST', '/saya/surat-tugas', 'inst_surat_tugas'],
+    ['POST', '/saya/surat-tugas/hapus', 'inst_hapus_surat_tugas'],
+    ['GET', '/file/s/(\d+)', 'serve_surat_tugas'],
     ['GET', '/file/(e|b|t)/(\d+)', 'serve_upload'],
 
     ['GET', '/admin/setup', 'admin_setup'],

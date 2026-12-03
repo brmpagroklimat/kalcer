@@ -581,3 +581,6 @@ form.masukan { overflow-x: clip; }
 .drive-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; margin-top: 10px; }
 @media (max-width: 640px) { .drive-row { grid-template-columns: 1fr; } }
 .drive-embed { width: 100%; height: 480px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+.surat-tugas { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.surat-tugas form { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; margin: 0; }
+.surat-tugas input[type=file] { max-width: 100%; font-size: 13px; }
