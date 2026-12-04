@@ -88,7 +88,7 @@ $waHp = preg_replace('/^0/', '62', ltrim($inst['hp'], '+'));
       <tr>
         <td><b><?= h(JENIS_BIAYA[$b['jenis']]) ?></b>, <?= h(tgl_pendek($b['tanggal'])) ?><?= $b['keterangan'] ? '<br>' . h($b['keterangan']) : '' ?><br>
           <a href="<?= h(url('/file/b/' . $b['id'])) ?>" target="_blank" rel="noopener">Lihat struk</a> <span class="muted small">(<?= h(tgl_jam($b['created_at'])) ?>)</span></td>
-        <td class="num"><?= h(rupiah($b['nominal'])) ?></td>
+        <td class="num"><?= $b['jenis'] === 'pendukung' ? '<span class="muted small">tanpa nominal</span>' : h(rupiah($b['nominal'])) ?></td>
         <td>
           <form method="post" action="<?= h(url('/admin/biaya/' . $b['id'])) ?>" class="fields" style="gap:8px"><?= csrf_field() ?>
             <div class="choices">

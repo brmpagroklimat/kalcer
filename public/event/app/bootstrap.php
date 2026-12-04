@@ -23,6 +23,8 @@ const JENIS_BIAYA = [
     'umum' => 'Kendaraan umum',
     'parkir' => 'Parkir',
     'lainnya' => 'Lainnya',
+    // Tanpa nominal: boarding pass, tiket, atau dokumen pelengkap untuk bukti biaya yang sudah ada.
+    'pendukung' => 'Dokumen pendukung',
 ];
 
 const STATUS_REIMBURSE = [

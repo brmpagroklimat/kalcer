@@ -352,7 +352,13 @@ function inst_tambah_biaya(): void
     if ($tanggal !== instansi_tanggal((int) $inst['id']) || !isset(JENIS_BIAYA[$jenis])) {
         throw new UserError('Pilih tanggal dan jenis biaya.');
     }
-    if ($nominal <= 0) {
+    $pendukung = $jenis === 'pendukung';
+    if ($pendukung) {
+        $nominal = 0;
+        if (post('keterangan') === '') {
+            throw new UserError('Untuk dokumen pendukung, tulis di keterangan dokumen apa ini (mis. "Boarding pass Manado–Jakarta").');
+        }
+    } elseif ($nominal <= 0) {
         throw new UserError('Isi nominal sesuai struk.');
     }
     if ($jenis === 'lainnya' && post('keterangan') === '') {
@@ -362,8 +368,9 @@ function inst_tambah_biaya(): void
     q('INSERT INTO biaya (instansi_id, tanggal, jenis, keterangan, nominal, file, mime, size) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', [
         $inst['id'], $tanggal, $jenis, post('keterangan') ?: null, $nominal, $saved['file'], $saved['mime'], $saved['size'],
     ]);
-    log_riwayat((int) $inst['id'], 'biaya', 'Menambah bukti ' . JENIS_BIAYA[$jenis] . ' ' . rupiah($nominal));
-    flash('ok', 'Bukti ' . JENIS_BIAYA[$jenis] . ' ' . rupiah($nominal) . ' ditambahkan.');
+    $label = $pendukung ? 'dokumen pendukung (' . post('keterangan') . ')' : JENIS_BIAYA[$jenis] . ' ' . rupiah($nominal);
+    log_riwayat((int) $inst['id'], 'biaya', 'Menambah ' . ($pendukung ? '' : 'bukti ') . $label);
+    flash('ok', ($pendukung ? 'Dokumen pendukung' : 'Bukti ' . JENIS_BIAYA[$jenis] . ' ' . rupiah($nominal)) . ' ditambahkan. Jangan lupa klik tombol Ajukan di bawah.');
     if (wants_json()) {
         json_ok();
     }

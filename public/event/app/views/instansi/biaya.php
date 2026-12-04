@@ -35,7 +35,7 @@ $st = $inst['reimburse_status'];
       <tr>
         <td><?= h(tgl_pendek($b['tanggal'])) ?></td>
         <td><?= h(JENIS_BIAYA[$b['jenis']]) ?><?= $b['keterangan'] ? '<br><span class="muted small">' . h($b['keterangan']) . '</span>' : '' ?></td>
-        <td class="num"><?= h(rupiah($b['nominal'])) ?><?php if ($b['status'] === 'disetujui' && $b['nominal_disetujui'] !== null && (int) $b['nominal_disetujui'] !== (int) $b['nominal']): ?><br><span class="small">disetujui <?= h(rupiah($b['nominal_disetujui'])) ?></span><?php endif; ?></td>
+        <td class="num"><?= $b['jenis'] === 'pendukung' ? '<span class="muted">–</span>' : h(rupiah($b['nominal'])) ?><?php if ($b['status'] === 'disetujui' && $b['nominal_disetujui'] !== null && (int) $b['nominal_disetujui'] !== (int) $b['nominal']): ?><br><span class="small">disetujui <?= h(rupiah($b['nominal_disetujui'])) ?></span><?php endif; ?></td>
         <td><a href="<?= h(url('/file/b/' . $b['id'])) ?>" target="_blank" rel="noopener">Lihat</a></td>
         <td><?php $baru = $b['status'] === 'menunggu' && $st !== 'diajukan'; ?><span class="badge <?= $baru ? 'draft' : h($b['status']) ?>"><?= $baru ? 'Belum diajukan' : h(ucfirst($b['status'])) ?></span><?= $b['catatan'] ? '<br><span class="small">' . h($b['catatan']) . '</span>' : '' ?></td>
         <td><?php if ($editable && $b['status'] === 'menunggu'): ?>
@@ -59,12 +59,13 @@ $st = $inst['reimburse_status'];
           <select name="tanggal" required>
             <?php foreach ($dates as $d): ?><option value="<?= h($d) ?>"><?= h(tgl($d)) ?></option><?php endforeach; ?>
           </select></label>
-        <label class="field"><span>Nominal (Rp)</span><input type="text" name="nominal" inputmode="numeric" placeholder="150000" required></label>
+        <label class="field"><span>Nominal (Rp)</span><input type="text" name="nominal" inputmode="numeric" placeholder="150000" required data-nominal></label>
       </div>
       <div class="fields two" style="margin-top:14px">
         <label class="field"><span>Keterangan <small>(mis. "Tol Cipularang pergi")</small></span><input type="text" name="keterangan" maxlength="255"></label>
         <label class="field"><span>Foto struk atau PDF</span><input type="file" name="struk" accept="image/*,application/pdf" required></label>
       </div>
+      <p class="hint" style="margin:10px 0 0">Lupa melampirkan boarding pass atau tiket untuk bukti yang sudah ada? Pilih jenis <b>Dokumen pendukung</b>; nominal tidak perlu diisi.</p>
       <div class="actions"><button class="btn deep">Simpan bukti</button><span class="upload-status" aria-live="polite"></span></div>
     </form>
   <?php endif; ?>
@@ -105,12 +106,13 @@ $st = $inst['reimburse_status'];
 
 <?php if ($editable && $st !== 'diajukan' && ($st === 'draft' || $belumDiajukan > 0)):
   $baruTotal = array_sum(array_map(static fn ($b) => $b['status'] === 'menunggu' ? (int) $b['nominal'] : 0, $items));
-  $pertama = $st === 'draft'; ?>
+  $pertama = $st === 'draft';
+  $ajukanLabel = $pertama ? 'Ajukan reimburse ' . rupiah($total) : ($baruTotal > 0 ? 'Ajukan bukti tambahan ' . rupiah($baruTotal) : 'Ajukan dokumen tambahan'); ?>
   <section class="panel">
     <h2><?= $pertama ? 'Ajukan reimburse' : 'Ajukan bukti tambahan' ?></h2>
     <p><?= $pertama ? 'Pastikan semua struk sudah diunggah dan rekening sudah benar. Setelah diajukan, panitia memeriksa setiap bukti; status dan catatan panitia tampil di halaman ini.' : 'Ada ' . $belumDiajukan . ' bukti baru yang belum diajukan. Setelah diajukan, panitia memeriksanya dan mentransfer kekurangannya ke rekening yang sama.' ?></p>
-    <form method="post" action="<?= h(url('/saya/ajukan')) ?>" data-confirm="<?= $pertama ? 'Ajukan reimburse sebesar ' . h(rupiah($total)) : 'Ajukan bukti tambahan sebesar ' . h(rupiah($baruTotal)) ?>?"><?= csrf_field() ?>
-      <button class="btn" <?= (!$belumDiajukan || !$inst['no_rek']) ? 'disabled' : '' ?>><?= $pertama ? 'Ajukan reimburse ' . h(rupiah($total)) : 'Ajukan bukti tambahan ' . h(rupiah($baruTotal)) ?></button>
+    <form method="post" action="<?= h(url('/saya/ajukan')) ?>" data-confirm="<?= h($ajukanLabel) ?>?"><?= csrf_field() ?>
+      <button class="btn" <?= (!$belumDiajukan || !$inst['no_rek']) ? 'disabled' : '' ?>><?= h($ajukanLabel) ?></button>
       <?php if (!$belumDiajukan || !$inst['no_rek']): ?><p class="hint" style="margin-top:8px">Tambahkan minimal satu bukti dan isi rekening terlebih dahulu.</p><?php endif; ?>
     </form>
   </section>

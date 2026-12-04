@@ -139,6 +139,20 @@
     });
   });
 
+  // Bukti biaya: "Dokumen pendukung" (boarding pass, tiket) tidak memakai nominal.
+  document.querySelectorAll('form.js-receipt').forEach(function (form) {
+    var jenis = form.querySelector('[name=jenis]'), nom = form.querySelector('[data-nominal]'), ket = form.querySelector('[name=keterangan]');
+    if (!jenis || !nom) return;
+    var ph = nom.placeholder;
+    var sync = function () {
+      var p = jenis.value === 'pendukung';
+      nom.disabled = p; nom.required = !p; if (p) nom.value = '';
+      nom.placeholder = p ? 'Tidak perlu diisi' : ph;
+      if (ket) { ket.required = p || jenis.value === 'lainnya'; ket.placeholder = p ? 'mis. Boarding pass Manado–Jakarta' : ''; }
+    };
+    jenis.addEventListener('change', sync); sync();
+  });
+
   // ---------- validasi langsung saat mengisi ----------
   var kabkotaList = null;
   function loadKabkota(url) {
