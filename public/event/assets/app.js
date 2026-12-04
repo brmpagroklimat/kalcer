@@ -11,8 +11,35 @@
     });
   });
 
+  // Konfirmasi di dalam halaman (bukan confirm() bawaan browser, yang bisa diblokir diam-diam
+  // di Firefox bila "jangan tampilkan dialog lagi" pernah dicentang, atau di browser dalam aplikasi).
+  var konf = null;
+  function tanya(pesan, lanjut) {
+    if (typeof HTMLDialogElement !== 'function') { if (window.confirm(pesan)) lanjut(); return; }
+    if (!konf) {
+      konf = document.createElement('dialog');
+      konf.className = 'konfirmasi';
+      konf.innerHTML = '<p class="konfirmasi-pesan"></p><div class="konfirmasi-aksi"><button type="button" class="btn secondary" data-batal>Batal</button><button type="button" class="btn danger" data-ya>Ya, lanjutkan</button></div>';
+      document.body.appendChild(konf);
+      konf.querySelector('[data-batal]').addEventListener('click', function () { konf.close(); });
+      konf.addEventListener('click', function (e) { if (e.target === konf) konf.close(); });
+    }
+    konf.querySelector('.konfirmasi-pesan').textContent = pesan;
+    konf.querySelector('[data-ya]').onclick = function () { konf.close(); lanjut(); };
+    konf.showModal();
+    konf.querySelector('[data-ya]').focus();
+  }
   document.querySelectorAll('form[data-confirm]').forEach(function (f) {
-    f.addEventListener('submit', function (e) { if (!confirm(f.dataset.confirm)) e.preventDefault(); });
+    f.addEventListener('submit', function (e) {
+      if (f.dataset.terkonfirmasi === '1') { delete f.dataset.terkonfirmasi; return; }
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var tombol = e.submitter;
+      tanya(f.dataset.confirm, function () {
+        f.dataset.terkonfirmasi = '1';
+        if (f.requestSubmit) f.requestSubmit(tombol && tombol.form === f ? tombol : undefined); else f.submit();
+      });
+    }, true);
   });
 
   // Pendaftaran: tampilkan blok peserta hanya untuk tanggal yang dicentang.

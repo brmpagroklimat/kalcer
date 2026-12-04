@@ -584,3 +584,10 @@ form.masukan { overflow-x: clip; }
 .surat-tugas { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
 .surat-tugas form { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; margin: 0; }
 .surat-tugas input[type=file] { max-width: 100%; font-size: 13px; }
+
+/* Konfirmasi di dalam halaman (pengganti confirm() bawaan browser) */
+dialog.konfirmasi { border: 0; border-radius: 16px; padding: 22px 22px 18px; max-width: min(420px, calc(100vw - 32px)); background: var(--white); color: var(--ink); box-shadow: 0 18px 50px rgba(31, 45, 51, .25); }
+dialog.konfirmasi::backdrop { background: rgba(31, 45, 51, .45); }
+.konfirmasi-pesan { margin: 0 0 18px; font-size: 17px; line-height: 1.5; }
+.konfirmasi-aksi { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+dialog.konfirmasi [data-ya] { background: var(--err-ink); border-color: var(--err-ink); color: #fff; }
