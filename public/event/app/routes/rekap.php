@@ -72,7 +72,7 @@ function admin_rekap(string $jenis = 'peserta'): void
         $vars['rows'] = rows(
             "SELECT i.*, COUNT(b.id) n,
                     SUM(b.status = 'menunggu') menunggu, SUM(b.status = 'disetujui') ok, SUM(b.status = 'ditolak') tolak,
-                    COALESCE(SUM(b.nominal), 0) total,
+                    COALESCE(SUM(CASE WHEN b.status = 'ditolak' THEN 0 WHEN b.status = 'disetujui' THEN COALESCE(b.nominal_disetujui, b.nominal) ELSE b.nominal END), 0) total,
                     COALESCE(SUM(CASE WHEN b.status = 'disetujui' THEN COALESCE(b.nominal_disetujui, b.nominal) ELSE 0 END), 0) disetujui,
                     (SELECT COALESCE(SUM(nominal), 0) FROM pembayaran WHERE instansi_id = i.id) dibayar
              FROM instansi i LEFT JOIN biaya b ON b.instansi_id = i.id" .

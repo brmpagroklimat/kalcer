@@ -265,10 +265,13 @@ function inst_hapus_foto(string $id): void
 
 // ---------- reimburse ----------
 
-/** Total reimburse instansi: diajukan (semua struk), disetujui, sudah dibayar, sisa. */
+/** Nominal yang dihitung dari satu struk: ditolak = 0, disetujui = nominal disetujui, menunggu = nominal struk. */
+const BIAYA_DIHITUNG_SQL = "CASE WHEN status = 'ditolak' THEN 0 WHEN status = 'disetujui' THEN COALESCE(nominal_disetujui, nominal) ELSE nominal END";
+
+/** Total reimburse instansi: diajukan (struk disetujui + yang belum diperiksa; yang ditolak tidak dihitung), disetujui, sudah dibayar, sisa. */
 function reimburse_totals(int $instansiId): array
 {
-    $b = row("SELECT COALESCE(SUM(nominal), 0) diajukan,
+    $b = row("SELECT COALESCE(SUM(" . BIAYA_DIHITUNG_SQL . "), 0) diajukan,
                      COALESCE(SUM(CASE WHEN status = 'disetujui' THEN COALESCE(nominal_disetujui, nominal) ELSE 0 END), 0) disetujui
               FROM biaya WHERE instansi_id = ?", [$instansiId]);
     $dibayar = (int) row('SELECT COALESCE(SUM(nominal), 0) n FROM pembayaran WHERE instansi_id = ?', [$instansiId])['n'];

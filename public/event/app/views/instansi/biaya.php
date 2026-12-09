@@ -35,7 +35,7 @@ $st = $inst['reimburse_status'];
       <tr>
         <td><?= h(tgl_pendek($b['tanggal'])) ?></td>
         <td><?= h(JENIS_BIAYA[$b['jenis']]) ?><?= $b['keterangan'] ? '<br><span class="muted small">' . h($b['keterangan']) . '</span>' : '' ?></td>
-        <td class="num"><?= $b['jenis'] === 'pendukung' ? '<span class="muted">–</span>' : h(rupiah($b['nominal'])) ?><?php if ($b['status'] === 'disetujui' && $b['nominal_disetujui'] !== null && (int) $b['nominal_disetujui'] !== (int) $b['nominal']): ?><br><span class="small">disetujui <?= h(rupiah($b['nominal_disetujui'])) ?></span><?php endif; ?></td>
+        <td class="num"><?= $b['jenis'] === 'pendukung' ? '<span class="muted">–</span>' : ($b['status'] === 'ditolak' ? '<s class="muted">' . h(rupiah($b['nominal'])) . '</s><br><span class="small muted">tidak dihitung</span>' : h(rupiah($b['nominal']))) ?><?php if ($b['status'] === 'disetujui' && $b['nominal_disetujui'] !== null && (int) $b['nominal_disetujui'] !== (int) $b['nominal']): ?><br><span class="small">disetujui <?= h(rupiah($b['nominal_disetujui'])) ?></span><?php endif; ?></td>
         <td><a href="<?= h(url('/file/b/' . $b['id'])) ?>" target="_blank" rel="noopener">Lihat</a></td>
         <td><?php $baru = $b['status'] === 'menunggu' && $st !== 'diajukan'; ?><span class="badge <?= $baru ? 'draft' : h($b['status']) ?>"><?= $baru ? 'Belum diajukan' : h(ucfirst($b['status'])) ?></span><?= $b['catatan'] ? '<br><span class="small">' . h($b['catatan']) . '</span>' : '' ?></td>
         <td><?php if ($editable && $b['status'] === 'menunggu'): ?>

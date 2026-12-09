@@ -172,7 +172,7 @@ function admin_instansi_list(): void
             (SELECT GROUP_CONCAT(CONCAT(p.tanggal, ":", c) ORDER BY p.tanggal) FROM (SELECT instansi_id, tanggal, COUNT(*) c FROM peserta WHERE aktif = 1 GROUP BY instansi_id, tanggal) p WHERE p.instansi_id = i.id) hari,
             (SELECT COUNT(*) FROM peserta WHERE instansi_id = i.id AND aktif = 1 AND menginap = 1) menginap,
             (SELECT COUNT(*) FROM evidence WHERE instansi_id = i.id) foto,
-            (SELECT COALESCE(SUM(nominal), 0) FROM biaya WHERE instansi_id = i.id) total_biaya
+            (SELECT COALESCE(SUM(' . BIAYA_DIHITUNG_SQL . '), 0) FROM biaya WHERE instansi_id = i.id) total_biaya
          FROM instansi i WHERE ' . implode(' AND ', $where) . ' ORDER BY i.id DESC',
         $params
     );
