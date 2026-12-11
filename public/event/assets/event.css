@@ -596,3 +596,5 @@ dialog.konfirmasi [data-ya] { background: var(--err-ink); border-color: var(--er
 @media (min-width: 900px) { .cards.cards-4 { grid-template-columns: repeat(4, 1fr); } }
 @media (min-width: 520px) and (max-width: 899px) { .cards.cards-4 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 519px) { .cards.cards-4 { grid-template-columns: 1fr; } }
+@media (min-width: 700px) { .cards.cards-3 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 699px) { .cards.cards-3 { grid-template-columns: 1fr; } }

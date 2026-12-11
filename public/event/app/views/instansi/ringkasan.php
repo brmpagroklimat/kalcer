@@ -28,7 +28,7 @@ foreach ($akomodasi as $a) {
 $wa = static fn (?string $hp) => $hp ? '<a class="wa-link" href="https://wa.me/' . h(wa_digits($hp)) . '" target="_blank" rel="noopener">WhatsApp</a>' : '';
 ?>
 <h1>Ringkasan</h1>
-<p class="lead"><?= h(setting('nama_kegiatan')) ?><?= $tanggal ? ', ' . h(tgl($tanggal, true)) : '' ?><?= setting('lokasi') !== '' ? ', ' . h(setting('lokasi')) : '' ?>. <a href="<?= h(url('/jadwal')) ?>">Lihat jadwal acara</a></p>
+<p class="lead"><?= h(setting('nama_kegiatan')) ?><?= $tanggal ? ', ' . h(tgl($tanggal, true)) : '' ?><?= setting('lokasi') !== '' ? ', ' . h(setting('lokasi')) : '' ?>.<?php if (TAMPIL_JADWAL): ?> <a href="<?= h(url('/jadwal')) ?>">Lihat jadwal acara</a><?php endif; ?></p>
 
 <?= view('_grup_wa', ['tanggal' => $tanggal]) ?>
 

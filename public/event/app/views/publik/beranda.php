@@ -16,7 +16,7 @@ $lokasi = setting('lokasi');
   <?= view('_geo') ?>
 </section>
 
-<div class="cards <?= $open ? 'cards-5' : 'cards-4' ?>">
+<div class="cards cards-<?= 3 + (int) $open + (int) TAMPIL_JADWAL ?>">
   <?php if ($open): // Kartu Registrasi hanya tampil selama registrasi dibuka. ?>
   <a class="card" href="<?= h(url('/daftar')) ?>">
     <span class="card-top"><span class="shape" aria-hidden="true"><span style="left:0;top:0;width:26px;height:26px;background:var(--coral);border-radius:100% 0 0 0"></span><span style="right:0;bottom:0;width:22px;height:22px;background:var(--sky);border-radius:50%"></span><span style="left:4px;bottom:2px;width:12px;height:12px;background:var(--leaf);border-radius:0 100% 0 100%"></span></span><span class="open" aria-hidden="true">Buka<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
@@ -24,11 +24,13 @@ $lokasi = setting('lokasi');
     <p><?= $open ? 'Dibuka sampai ' . h(tgl_jam(setting('batas_daftar'))) . '. ' . (mode_undangan() ? 'Pilih nama instansi Anda, tanggal sudah ditetapkan panitia. Maksimal ' : 'Setiap instansi memilih satu tanggal, maksimal ') . (int) setting('kuota_per_instansi') . ' peserta.' : 'Registrasi sudah ditutup.' ?></p>
   </a>
   <?php endif; ?>
+  <?php if (TAMPIL_JADWAL): ?>
   <a class="card" href="<?= h(url('/jadwal')) ?>">
     <span class="card-top"><span class="shape" aria-hidden="true"><span style="left:0;top:4px;width:34px;height:34px;background:var(--sun);border-radius:50%"></span><span style="left:0;top:4px;width:17px;height:17px;background:var(--leaf);border-radius:100% 0 0 0"></span><span style="right:0;top:0;width:12px;height:12px;background:var(--sand);border-radius:50%"></span></span><span class="open" aria-hidden="true">Buka<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
     <h2>Jadwal</h2>
     <p><?= $jadwal ? 'Susunan acara ' . h(implode(' dan ', array_map('tgl_pendek', $dates))) . ' sudah tersedia.' : 'Jadwal acara akan diumumkan di sini.' ?></p>
   </a>
+  <?php endif; ?>
   <a class="card" href="<?= h(url('/materi')) ?>">
     <span class="card-top"><span class="shape" aria-hidden="true"><span style="left:0;bottom:0;width:40px;height:20px;background:var(--deep);border-radius:20px 20px 0 0"></span><span style="left:12px;top:0;width:18px;height:18px;background:var(--coral);border-radius:100% 0 100% 0"></span><span style="right:2px;top:4px;width:9px;height:9px;background:var(--sun);border-radius:50%"></span></span><span class="open" aria-hidden="true">Buka<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
     <h2>Materi</h2>
@@ -46,4 +48,4 @@ $lokasi = setting('lokasi');
   </a>
 </div>
 
-<p class="note">Sudah registrasi? Buka <b>link instansi</b> yang Anda terima setelah registrasi untuk mengelola peserta, mengunggah foto kegiatan, dan mengajukan reimburse. Link hilang? <?= hubungi_panitia('Halo panitia ' . setting('nama_kegiatan') . ', link instansi kami hilang. Nama instansi: ') ?>.</p>
+<?php if (TAMPIL_INFO_LINK_INSTANSI): ?><p class="note">Sudah registrasi? Buka <b>link instansi</b> yang Anda terima setelah registrasi untuk mengelola peserta, mengunggah foto kegiatan, dan mengajukan reimburse. Link hilang? <?= hubungi_panitia('Halo panitia ' . setting('nama_kegiatan') . ', link instansi kami hilang. Nama instansi: ') ?>.</p><?php endif; ?>

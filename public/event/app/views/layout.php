@@ -22,7 +22,7 @@ $adminPaling = static function (array $items) use ($adminAktif): ?string {
 };
 
 $flashes = take_flash();
-$v = '48';
+$v = '49';
 ?>
 <!doctype html>
 <html lang="id">
@@ -60,7 +60,7 @@ $v = '48';
         <?php endforeach; ?>
         <form method="post" action="<?= h(url('/admin/keluar')) ?>"><?= csrf_field() ?><button class="linkbtn">Keluar</button></form>
       </nav>
-    <?php else: $navItems = ['beranda' => ['/', 'Beranda']] + (setting('daftar_dibuka') === '1' && before('batas_daftar') ? ['daftar' => ['/daftar', 'Registrasi']] : []) + ['jadwal' => ['/jadwal', 'Jadwal'], 'materi' => ['/materi', 'Materi'], 'galeri' => ['/galeri', 'Galeri'], 'masukan' => ['/masukan', 'Masukan']]; ?>
+    <?php else: $navItems = ['beranda' => ['/', 'Beranda']] + (setting('daftar_dibuka') === '1' && before('batas_daftar') ? ['daftar' => ['/daftar', 'Registrasi']] : []) + (TAMPIL_JADWAL ? ['jadwal' => ['/jadwal', 'Jadwal']] : []) + ['materi' => ['/materi', 'Materi'], 'galeri' => ['/galeri', 'Galeri'], 'masukan' => ['/masukan', 'Masukan']]; ?>
       <nav class="topnav" aria-label="Menu utama">
         <?php foreach ($navItems as $key => [$href, $label]): ?>
           <a href="<?= h(url($href)) ?>" <?= ($nav ?? '') === $key ? 'aria-current="page"' : '' ?>><?= h($label) ?></a>

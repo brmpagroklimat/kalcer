@@ -514,6 +514,9 @@ function provinsi_dari_kabkota(string $kabkota): string
  * kode dan data tetap ada). Ubah ke true untuk mengaktifkan lagi.
  */
 const FITUR_KAMAR_SHUTTLE = false;
+// Setelah acara: kartu & menu Jadwal dan catatan "Sudah registrasi?" di beranda disembunyikan (kode tetap ada).
+const TAMPIL_JADWAL = false;
+const TAMPIL_INFO_LINK_INSTANSI = false;
 /** Info hotel untuk peserta yang menginap (ditampilkan selama FITUR_KAMAR_SHUTTLE mati). */
 const HOTEL = [
     'nama' => 'Aston Priority Simatupang Hotel & Conference Center',
