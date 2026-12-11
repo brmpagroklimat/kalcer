@@ -591,3 +591,8 @@ dialog.konfirmasi::backdrop { background: rgba(31, 45, 51, .45); }
 .konfirmasi-pesan { margin: 0 0 18px; font-size: 17px; line-height: 1.5; }
 .konfirmasi-aksi { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 dialog.konfirmasi [data-ya] { background: var(--err-ink); border-color: var(--err-ink); color: #fff; }
+
+/* Beranda setelah registrasi ditutup: 4 kartu */
+@media (min-width: 900px) { .cards.cards-4 { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 520px) and (max-width: 899px) { .cards.cards-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 519px) { .cards.cards-4 { grid-template-columns: 1fr; } }
